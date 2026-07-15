@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hospital Management System — patient records, appointments, billing, and medical document archive." />
+  <meta name="theme-color" content="#1a5276" />
+
+  <title>HMS Portal — Hospital Management System</title>
+
+  <!-- Favicon (inline SVG as data URI) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a5276'/><text y='.9em' font-size='80' x='10'>🏥</text></svg>" />
+
+  <!-- Preconnect to Google Fonts for Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Prevent flash of wrong theme — applies dark class synchronously before paint -->
+  <script>
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem('hms_theme'));
+        if (t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches) || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!--
+    HMS SPA — content is rendered here by the JavaScript router.
+    The sidebar, topbar, and page content are all injected dynamically.
+  -->
+  <div id="root">
+    <!-- Initial loading state while JS bundles -->
+    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f8fafc;" class="dark:bg-slate-900">
+      <div style="text-align:center;">
+        <div style="width:56px;height:56px;border-radius:16px;background:#1a5276;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" style="width:28px;height:28px;">
+            <path fill-rule="evenodd" d="M11.484 2.17a.75.75 0 011.032 0 11.209 11.209 0 007.877 3.08.75.75 0 01.722.515 12.74 12.74 0 01.635 3.985c0 5.942-4.064 10.933-9.563 12.348a.749.749 0 01-.374 0C6.314 20.683 2.25 15.692 2.25 9.75c0-1.39.223-2.73.635-3.985a.75.75 0 01.722-.516l.143.001c2.996 0 5.718-1.17 7.734-3.08z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <p style="font-family:system-ui,sans-serif;font-size:14px;color:#64748b;letter-spacing:.05em;">Loading HMS Portal…</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
